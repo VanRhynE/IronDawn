@@ -1,0 +1,15 @@
+# UE5 generated 
+Binaries/ 
+Build/ 
+DerivedDataCache/ 
+Intermediate/ 
+Saved/ 
+*.VC.db 
+*.opendb 
+ 
+# Keep these 
+!Source/ 
+!Content/ 
+!Config/ 
+!.gitattributes 
+!IronDawn.uproject
