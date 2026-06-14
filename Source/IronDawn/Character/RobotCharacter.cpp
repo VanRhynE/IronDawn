@@ -14,7 +14,7 @@ ARobotCharacter::ARobotCharacter()
 	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
 	CameraArm->SetupAttachment(RootComponent);
 	CameraArm->SetRelativeRotation(FRotator(-55.f, 0.f, 0.f));
-	CameraArm->TargetArmLength = 1600.f;
+	CameraArm->TargetArmLength = 50.f;
 	CameraArm->bEnableCameraLag = true;
 	CameraArm->CameraLagSpeed = 8.f;
 	CameraArm->CameraLagMaxDistance = 200.f;
@@ -86,10 +86,9 @@ void ARobotCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 void ARobotCharacter::OnMove(const FInputActionValue& Value)
 {
 	const FVector2D MovementVector = Value.Get<FVector2D>();
-
 	if (Controller)
 	{
 		AddMovementInput(FVector::ForwardVector, MovementVector.X);
-		AddMovementInput(FVector::RightVector, -MovementVector.Y);
+		AddMovementInput(FVector::RightVector, MovementVector.Y);
 	}
 }
