@@ -1,5 +1,4 @@
 #pragma once
-
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "AbilitySystemInterface.h"
@@ -21,6 +20,8 @@ public:
 	ARobotCharacter();
 
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
+
+	FORCEINLINE USpringArmComponent* GetCameraArm() const { return CameraArm; }
 
 protected:
 	virtual void BeginPlay() override;
