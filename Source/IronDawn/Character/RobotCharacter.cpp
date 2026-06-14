@@ -13,8 +13,8 @@ ARobotCharacter::ARobotCharacter()
 	// ── Spring Arm ────────────────────────────────────────────────────────
 	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
 	CameraArm->SetupAttachment(RootComponent);
-	CameraArm->SetRelativeRotation(FRotator(-55.f, 0.f, 0.f));
-	CameraArm->TargetArmLength = 50.f;
+	CameraArm->SetRelativeRotation(FRotator(-45.f, 0.f, 0.f));
+	CameraArm->TargetArmLength = 650.f;
 	CameraArm->bEnableCameraLag = true;
 	CameraArm->CameraLagSpeed = 8.f;
 	CameraArm->CameraLagMaxDistance = 200.f;
@@ -28,6 +28,7 @@ ARobotCharacter::ARobotCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraArm, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+	FollowCamera->FieldOfView = 70.f;
 	FollowCamera->PostProcessSettings.bOverride_MotionBlurAmount = true;
 	FollowCamera->PostProcessSettings.MotionBlurAmount = 0.f;
 
@@ -52,6 +53,8 @@ void ARobotCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Force camera distance at runtime — overrides any Blueprint cached value
+	CameraArm->TargetArmLength = 650.f;
 	if (APlayerController* PC = Cast<APlayerController>(GetController()))
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
