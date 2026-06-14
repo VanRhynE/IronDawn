@@ -89,11 +89,7 @@ void ARobotCharacter::OnMove(const FInputActionValue& Value)
 
 	if (Controller)
 	{
-		const FRotator YawRotation(0.f, -45.f, 0.f);
-		const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
-		const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
-
-		AddMovementInput(ForwardDirection, MovementVector.Y);
-		AddMovementInput(RightDirection, MovementVector.X);
+		AddMovementInput(FVector::ForwardVector, MovementVector.X);
+		AddMovementInput(FVector::RightVector, -MovementVector.Y);
 	}
 }
