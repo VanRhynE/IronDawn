@@ -89,9 +89,7 @@ void ARobotCharacter::OnMove(const FInputActionValue& Value)
 
 	if (Controller)
 	{
-		// Move relative to a fixed world direction, not camera rotation
-		// Forward = world X, Right = world Y (top-down LoL style)
-		const FRotator YawRotation(0.f, 45.f, 0.f);
+		const FRotator YawRotation(0.f, -45.f, 0.f);
 		const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
 		const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
