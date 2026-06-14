@@ -14,3 +14,4 @@ Saved/
 !.gitattributes 
 !IronDawn.uproject
 .vs/ 
+*.ipch  
