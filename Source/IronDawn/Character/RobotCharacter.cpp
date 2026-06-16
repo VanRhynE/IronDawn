@@ -13,8 +13,8 @@ ARobotCharacter::ARobotCharacter()
 	// ── Spring Arm ────────────────────────────────────────────────────────
 	CameraArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraArm"));
 	CameraArm->SetupAttachment(RootComponent);
-	CameraArm->SetRelativeRotation(FRotator(-45.f, 0.f, 0.f));
-	CameraArm->TargetArmLength = 950.f;
+	CameraArm->SetRelativeRotation(FRotator(-55.f, 0.f, 0.f));
+	CameraArm->TargetArmLength = 1000.f;
 	CameraArm->bEnableCameraLag = true;
 	CameraArm->CameraLagSpeed = 8.f;
 	CameraArm->CameraLagMaxDistance = 200.f;
@@ -54,7 +54,8 @@ void ARobotCharacter::BeginPlay()
 	Super::BeginPlay();
 
 	// Force camera distance at runtime — overrides any Blueprint cached value
-	CameraArm->TargetArmLength = 950.f;
+	CameraArm->TargetArmLength = 1000.f;
+
 	if (APlayerController* PC = Cast<APlayerController>(GetController()))
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Subsystem =
