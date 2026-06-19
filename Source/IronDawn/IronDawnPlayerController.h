@@ -20,24 +20,15 @@ private:
 	void OnZoomIn();
 	void OnZoomOut();
 
-	// Target we interpolate toward
-	float TargetArmLength = 1000.f;
+	// Discrete zoom levels — index into this array
+	UPROPERTY(EditDefaultsOnly, Category = "Camera")
+	TArray<float> ZoomLevels = { 700.f, 1000.f, 1400.f };
 
 	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float ZoomStep = 150.f;
+	int32 DefaultZoomIndex = 1;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float MinZoom = 300.f;
+	float ZoomInterpSpeed = 10.f;
 
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float MaxZoom = 1200.f;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float DefaultZoom = 1000.f;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float ZoomSnapThreshold = 130.f;
-
-	UPROPERTY(EditDefaultsOnly, Category = "Camera")
-	float ZoomInterpSpeed = 8.f;
+	int32 CurrentZoomIndex = 1;
 };

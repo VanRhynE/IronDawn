@@ -14,26 +14,25 @@ void AIronDawnPlayerController::SetupInputComponent()
 
 	InputComponent->BindAction("ZoomIn", IE_Pressed, this, &AIronDawnPlayerController::OnZoomIn);
 	InputComponent->BindAction("ZoomOut", IE_Pressed, this, &AIronDawnPlayerController::OnZoomOut);
+
+	CurrentZoomIndex = DefaultZoomIndex;
 }
 
 void AIronDawnPlayerController::PlayerTick(float DeltaTime)
 {
 	Super::PlayerTick(DeltaTime);
 
+	if (ZoomLevels.Num() == 0) return;
+
 	if (ARobotCharacter* Robot = GetPawn<ARobotCharacter>())
 	{
 		if (USpringArmComponent* Arm = Robot->GetCameraArm())
 		{
-			// Snap to default if close enough
-			if (FMath::Abs(TargetArmLength - DefaultZoom) < ZoomSnapThreshold)
-			{
-				TargetArmLength = DefaultZoom;
-			}
+			const float TargetLength = ZoomLevels[CurrentZoomIndex];
 
-			// Smooth interpolation toward target
 			Arm->TargetArmLength = FMath::FInterpTo(
 				Arm->TargetArmLength,
-				TargetArmLength,
+				TargetLength,
 				DeltaTime,
 				ZoomInterpSpeed
 			);
@@ -43,10 +42,12 @@ void AIronDawnPlayerController::PlayerTick(float DeltaTime)
 
 void AIronDawnPlayerController::OnZoomIn()
 {
-	TargetArmLength = FMath::Clamp(TargetArmLength - ZoomStep, MinZoom, MaxZoom);
+	if (ZoomLevels.Num() == 0) return;
+	CurrentZoomIndex = FMath::Clamp(CurrentZoomIndex - 1, 0, ZoomLevels.Num() - 1);
 }
 
 void AIronDawnPlayerController::OnZoomOut()
 {
-	TargetArmLength = FMath::Clamp(TargetArmLength + ZoomStep, MinZoom, MaxZoom);
+	if (ZoomLevels.Num() == 0) return;
+	CurrentZoomIndex = FMath::Clamp(CurrentZoomIndex + 1, 0, ZoomLevels.Num() - 1);
 }
